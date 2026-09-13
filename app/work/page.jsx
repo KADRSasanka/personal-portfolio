@@ -29,12 +29,12 @@ const projects = [
   },
   {
     num: "02",
-    category: "Frontend",
-    title: "Personal Porfolio",
+    category: "UI/UX",
+    title: "Redesign of SL Post",
     description: 
     "Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatibus quas iure ratione nam illum.",
     stack: [{ name: "HTML5" }, { name: "CSS" }, { name: "JavaScript" }, { name: "Bootstrap" }],
-    image: "/",
+    image: "/assets/work/thumb2.png",
     live: "",
     github: "",
   },
