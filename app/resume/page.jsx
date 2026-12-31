@@ -1,10 +1,9 @@
 "use client";
 
-import { FaHtml5, FaCss3, FaJs, FaReact, FaFigma, FaPython, FaJava, FaBootstrap } from "react-icons/fa6";
-import { SiTailwindcss, SiNextdotjs } from "react-icons/si";
+import { FaHtml5, FaCss3, FaJs, FaReact, FaFigma, FaPython, FaJava, FaBootstrap, FaDatabase, FaGitAlt, FaGithub, FaCode } from "react-icons/fa6";
+import { SiTailwindcss, SiNextdotjs, SiMysql, SiTypescript, SiPhp, SiDart, SiFlutter, SiSpringboot, SiThymeleaf, SiSemanticuireact, SiPostgresql, SiSupabase, SiFirebase, SiAndroidstudio } from "react-icons/si";
 import CanvaIcon from "@/components/icons/CanvaIcon";
 import PhotoshopIcon from "@/components/icons/PhotoshopIcon";
-import { li, title } from "framer-motion/client";
 
 // about data
 const about = {
@@ -32,7 +31,7 @@ const about = {
       fieldValue: "Available"
     },
     {
-      fieldName: "Langueges",
+      fieldName: "Languages",
       fieldValue: "English, Sinhala"
     },
   ],
@@ -75,12 +74,12 @@ const education = {
     },
     {
       institute: "Taxila Central College",
-      programme: "GCE A/L Examinaion | Physical Science",
+      programme: "GCE A/L Examination | Physical Science",
       duration: "2021 - 22",
     },
     {
       institute: "Taxila Central College",
-      programme: "GCE O/L Examinaion",
+      programme: "GCE O/L Examination",
       duration: "2018",
     },
   ]
@@ -90,54 +89,58 @@ const education = {
 const skills = {
   title: "My Skills",
   description: "A versatile technical toolkit developed through consistent practice, designed to take projects confidently from concept to execution.",
-  skillList: [
+  categories: [
     {
-      icon: <FaHtml5 />,
-      name: "HTML5",
+      name: "Languages",
+      items: [
+        { icon: <FaHtml5 />, name: "HTML" },
+        { icon: <FaCss3 />, name: "CSS" },
+        { icon: <FaPython />, name: "Python" },
+        { icon: <FaJava />, name: "Java" },
+        { icon: <FaDatabase />, name: "SQL" },
+        // { icon: <FaCode />, name: "C#" },
+        { icon: <FaJs />, name: "JavaScript" },
+        { icon: <SiTypescript />, name: "TypeScript" },
+        { icon: <SiPhp />, name: "PHP" },
+        { icon: <SiDart />, name: "Dart" },
+      ],
     },
     {
-      icon: <FaCss3 />,
-      name: "CSS3",
+      name: "Frameworks & Libraries",
+      items: [
+        { icon: <FaReact />, name: "React" },
+        { icon: <SiNextdotjs />, name: "Next.js" },
+        { icon: <SiFlutter />, name: "Flutter" },
+        { icon: <SiSpringboot />, name: "Spring Boot" },
+        { icon: <SiThymeleaf />, name: "Thymeleaf" },
+        { icon: <FaBootstrap />, name: "Bootstrap" },
+        { icon: <SiTailwindcss />, name: "Tailwind CSS" },
+        { icon: <FaCode />, name: "Riverpod" },
+        { icon: <FaCode />, name: "Foundation" },
+        { icon: <SiSemanticuireact />, name: "Semantic UI" },
+      ],
     },
     {
-      icon: <FaJs />,
-      name: "JavaScript",
+      name: "Databases",
+      items: [
+        { icon: <SiMysql />, name: "MySQL" },
+        { icon: <FaDatabase />, name: "SQL Server" },
+        { icon: <SiPostgresql />, name: "PostgreSQL" },
+        { icon: <SiSupabase />, name: "Supabase" },
+        { icon: <SiFirebase />, name: "Firebase" },
+        { icon: <SiFirebase />, name: "Cloud Firestore" },
+      ],
     },
     {
-      icon: <FaReact />,
-      name: "React.js",
-    },
-    {
-      icon: <SiNextdotjs />,
-      name: "Next.js",
-    },
-    {
-      icon: <FaBootstrap />,
-      name: "Bootstrap",
-    },
-    {
-      icon: <SiTailwindcss />,
-      name: "Tailwind.css",
-    },
-    {
-      icon: <FaJava />,
-      name: "Java",
-    },
-    {
-      icon: <FaPython />,
-      name: "Python",
-    },
-    {
-      icon: <FaFigma />,
-      name: "Figma",
-    },
-    {
-      icon: <PhotoshopIcon />,
-      name: "Photoshop",
-    },
-    {
-      icon: <CanvaIcon />,
-      name: "Canva",
+      name: "Tools",
+      items: [
+        { icon: <FaGitAlt />, name: "Git" },
+        { icon: <FaGithub />, name: "GitHub" },
+        { icon: <FaFigma />, name: "Figma" },
+        { icon: <SiAndroidstudio />, name: "Android Studio" },
+        { icon: <CanvaIcon />, name: "Canva" },
+        { icon: <PhotoshopIcon />, name: "Photoshop" },
+      ],
     },
   ],
 };
@@ -160,12 +163,12 @@ const volunteering = {
     },
     {
       company: "Rotaract Club of Colombo MidCity",
-      position: "Sports & Recretional Director", // update to when term transitions
+      position: "Sports & Recreational Director", // update to when term transitions
       duration: "RI Year 2024 - 2025", // adjust to actual term dates
     },
     {
       company: "Rotaract Club of Colombo MidCity",
-      position: "Public Relation Director", // update to when term transitions
+      position: "Public Relations Director", // update to when term transitions
       duration: "RI Year 2023 - 2024", // adjust to actual term dates
     },
     {
@@ -285,27 +288,28 @@ const Resume = () => {
                   <h3 className="text-4xl font-bold">{skills.title}</h3>
                   <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">{skills.description}</p>
                 </div>
-                <ScrollArea className="h-[350px]">
-                  <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 xl:gap-[30px]">
-                    {skills.skillList.map((skill, index) => {
-                      return (
-                        <li key={index}>
-                          <TooltipProvider>
-                            <Tooltip>
-                              <TooltipTrigger className="w-full h-[150px] bg-[#232329] rounded-xl flex justify-center items-center group">
-                                <div className="text-6xl group-hover:text-accent transition-all duration-300">
-                                  {skill.icon}
-                                </div>
-                              </TooltipTrigger>
-                              <TooltipContent>
-                                <p className="capitalize">{skill.name}</p>
-                              </TooltipContent>
-                            </Tooltip>
-                          </TooltipProvider>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                <ScrollArea className="h-[400px]">
+                  <TooltipProvider>
+                    <div className="flex flex-col gap-8">
+                      {skills.categories.map((category) => (
+                        <div key={category.name} className="flex flex-col gap-4">
+                          <h4 className="text-xl text-accent">{category.name}</h4>
+                          <ul className="grid grid-cols-3 md:grid-cols-5 gap-4">
+                            {category.items.map((skill) => (
+                              <li key={skill.name}>
+                                <Tooltip>
+                                  <TooltipTrigger aria-label={skill.name} className="w-full h-[100px] bg-[#232329] rounded-xl flex justify-center items-center group">
+                                    <div className="text-5xl group-hover:text-accent transition-all duration-300">{skill.icon}</div>
+                                  </TooltipTrigger>
+                                  <TooltipContent><p>{skill.name}</p></TooltipContent>
+                                </Tooltip>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </TooltipProvider>
                 </ScrollArea>
               </div>
             </TabsContent>
