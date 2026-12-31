@@ -236,7 +236,7 @@ const Resume = () => {
                       return (
                         <li 
                           key={index}
-                          className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                          className="glass h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
                         >
                           <span className="text-accent">{item.duration}</span>
                           <h3 className="text-xl max-w-[380px] min-h-[60px] text-center lg:text-left">
@@ -264,7 +264,7 @@ const Resume = () => {
                       return (
                         <li 
                           key={index}
-                          className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                          className="glass h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
                         >
                           <span className="text-accent">{item.duration}</span>
                           <h3 className="text-xl max-w-[380px] min-h-[60px] text-center lg:text-left">
@@ -298,7 +298,7 @@ const Resume = () => {
                             {category.items.map((skill) => (
                               <li key={skill.name}>
                                 <Tooltip>
-                                  <TooltipTrigger aria-label={skill.name} className="w-full h-[100px] bg-[#232329] rounded-xl flex justify-center items-center group">
+                                  <TooltipTrigger aria-label={skill.name} className="w-full h-[100px] glass rounded-xl flex justify-center items-center group">
                                     <div className="text-5xl group-hover:text-accent transition-all duration-300">{skill.icon}</div>
                                   </TooltipTrigger>
                                   <TooltipContent><p>{skill.name}</p></TooltipContent>
@@ -323,7 +323,7 @@ const Resume = () => {
                       return (
                         <li 
                           key={index}
-                          className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                          className="glass h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
                         >
                           <span className="text-accent">{item.duration}</span>
                           <h3 className="text-xl max-w-[380px] min-h-[60px] text-center lg:text-left">
