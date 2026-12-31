@@ -10,7 +10,7 @@ const Header = () => {
         <header className="py-8 xl:py-12 text-white">{/* bg-pink-50/20 */} 
             <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
                 {/* logo */}
-                <Link href="#">
+                <Link href="/">
                     <h1 className="text-4xl font-semibold">
                         RsG<span className="text-accent">.</span>
                     </h1>

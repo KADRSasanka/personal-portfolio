@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/kadrsasanka/personal-portfolio?utm_source=readme&utm_medium=badge)
+
+[![Architecture diagram of kadrsasanka/personal-portfolio](https://gitdiagram.com/kadrsasanka/personal-portfolio/diagram.png)](https://gitdiagram.com/kadrsasanka/personal-portfolio?utm_source=readme&utm_medium=picture)
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

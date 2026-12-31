@@ -1,7 +1,7 @@
 "use client";
 
-import { motion  } from "framer-motion";
-import React, {useState} from "react";
+import { motion } from "framer-motion";
+import React, { useState } from "react";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css"
@@ -20,8 +20,8 @@ const projects = [
     num: "01",
     category: "Frontend",
     title: "Personal Porfolio",
-    description: 
-    "Personal portfolio website — built with NextJS, React, and TailwindCSS, featuring Framer Motions.",
+    description:
+      "Personal portfolio website — built with NextJS, React, and TailwindCSS, featuring Framer Motions.",
     stack: [{ name: "HTML5" }, { name: "CSS" }, { name: "NextJS" }, { name: "TailwindCSS" }],
     image: "/assets/work/thumb1.png",
     live: "https://personal-portfolio-two-pi-92.vercel.app/",
@@ -31,8 +31,8 @@ const projects = [
     num: "02",
     category: "Full-Stack",
     title: "Event Management System",
-    description: 
-    "Full-stack event management platform — built with Spring Boot, Thymeleaf, and MySQL, featuring a dashboard with real-time analytics, role-based auth, and Excel export.",
+    description:
+      "Full-stack event management platform — built with Spring Boot, Thymeleaf, and MySQL, featuring a dashboard with real-time analytics, role-based auth, and Excel export.",
     stack: [{ name: "Java" }, { name: "Spring Boot" }, { name: "Thymeleaf" }, { name: "Bootstrap" }],
     image: "/assets/work/thumb2.png",
     live: "",
@@ -42,8 +42,8 @@ const projects = [
     num: "03",
     category: "UI/UX",
     title: "SL Post Website Re-Design",
-    description: 
-    "Contributed to the redesign of the SL Postal website — Collaborated with the team on wireframing, UI design, prototyping, and improving navigation, usability, and responsive layouts",
+    description:
+      "Contributed to the redesign of the SL Postal website — Collaborated with the team on wireframing, UI design, prototyping, and improving navigation, usability, and responsive layouts",
     stack: [{ name: "Figma" }, { name: "Wireframing" }, { name: "Prototyping" }],
     image: "/assets/work/thumb3.png",
     live: "",
@@ -62,9 +62,9 @@ const Work = () => {
   };
 
   return (
-    <motion.section 
-      initial={{opacity: 0}} 
-      animate={{opacity: 1, transition: {delay: 1.9, duration: 0.3, ease: "easeIn"}}} 
+    <motion.section
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: { delay: 1.9, duration: 0.3, ease: "easeIn" } }}
       className="min-h-[80vh] flex flex-col justify-center py-12 xl:px-0"
     >
       <div className="max-w-7xl mx-auto px-4 h-full">
@@ -97,42 +97,35 @@ const Work = () => {
               {/* buttons */}
               <div className="flex items-center gap-4">
                 {/* live project button */}
-                <Link href={project.live}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-                        <BsArrowUpRight className="text-white text-3xl group-hover:text-accent" />
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Live project</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
-                {/* github project button */}
-                <Link href={project.github}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-                        <BsGithub className="text-white text-3xl group-hover:text-accent" />
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Github Repository</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
+                <TooltipProvider delayDuration={100}>
+                  {[
+                    { url: project.live, label: "Live project", Icon: BsArrowUpRight },
+                    { url: project.github, label: "GitHub repository", Icon: BsGithub },
+                  ]
+                    .filter((link) => link.url)
+                    .map(({ url, label, Icon }) => (
+                      <Tooltip key={label}>
+                        <TooltipTrigger asChild>
+                          <Link href={url} target="_blank" rel="noopener noreferrer" aria-label={label}
+                            className="w-[70px] h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
+                            <Icon className="text-white text-3xl group-hover:text-accent" />
+                          </Link>
+                        </TooltipTrigger>
+                        <TooltipContent><p>{label}</p></TooltipContent>
+                      </Tooltip>
+                    ))}
+                </TooltipProvider>
               </div>
             </div>
           </div>
           <div className="w-full xl:w-[50%]">
-            <Swiper 
-              spaceBetween={30} 
-              slidesPerView={1} 
+            <Swiper
+              spaceBetween={30}
+              slidesPerView={1}
               className="xl:h-[520px] mb-12"
               onSlideChange={handleSlideChange}
             >
-              {projects.map((project, index)=> {
+              {projects.map((project, index) => {
                 return (
                   <SwiperSlide key={index} className="w-full">
                     <div className="h-[460px] relative group flex justify-center items-center bg-pink-50/20">
@@ -140,11 +133,11 @@ const Work = () => {
                       <div></div>
                       {/* image */}
                       <div className="relative w-full h-full">
-                        <Image 
-                          src={project.image} 
-                          fill 
-                          className="object-cover" 
-                          alt="" 
+                        <Image
+                          src={project.image}
+                          fill
+                          className="object-cover"
+                          alt=""
                         />
                       </div>
                     </div>
@@ -152,8 +145,8 @@ const Work = () => {
                 );
               })}
               {/* slider buttons */}
-              <WorkSliderBtns 
-                containerStyles="flex gap-2 absolute right-0 bottom-[calc(50%_-_22px)] xl:bottom-0 z-20 w-full justify-between xl:w-max xl:justify-none" 
+              <WorkSliderBtns
+                containerStyles="flex gap-2 absolute right-0 bottom-[calc(50%_-_22px)] xl:bottom-0 z-20 w-full justify-between xl:w-max xl:justify-none"
                 btnStyles="bg-accent hover:bg-accent-hover text-primary text-[22px] w-[44px] h-[44px] flex justify-center items-center transition-all" />
             </Swiper>
           </div>

@@ -9,28 +9,28 @@ const services = [
         title: "Web Development",
         description: 
             "Building fast, responsive websites using modern tools like Next.js, React, and Tailwind CSS. Focused on clean code and smooth user experiences.",
-        href: ""
+        href: "/contact"
     },
     {
         num: "02",
         title: "UI/UX Design",
         description: 
             "Designing intuitive, user-centered interfaces with Figma, from wireframes to polished prototypes. Balancing aesthetics with usability at every step.",
-        href: ""
+        href: "/contact"
     },
     {
         num: "03",
         title: "Graphic Design",
         description: 
             "Creating visually compelling graphics and branding materials using Photoshop and Canva. Turning ideas into designs that communicate clearly and creatively.",
-        href: ""
+        href: "/contact"
     },
     {
         num: "04",
         title: "SEO",
         description: 
             "Optimizing websites for better visibility and search rankings through on-page best practices. Helping content reach the right audience effectively.",
-        href: ""
+        href: "/contact"
     }
 ]
 
