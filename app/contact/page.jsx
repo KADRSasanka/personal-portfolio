@@ -75,7 +75,7 @@ const Contact = () => {
                 <SelectContent>
                   <SelectGroup>
                     <SelectLabel>Select a Service</SelectLabel>
-                    {["Web Development", "UI/UX Design", "Graphic Design", "SEO"].map((s) => (
+                    {["Web Development", "UI/UX Design", "Graphic Design", "SEO", "Other"].map((s) => (
                       <SelectItem key={s} value={s}>{s}</SelectItem>
                     ))}
                   </SelectGroup>
